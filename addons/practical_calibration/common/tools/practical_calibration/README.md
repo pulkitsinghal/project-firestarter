@@ -32,8 +32,8 @@ version, regenerate its digest, and collect a fresh batch. The digest is an
 integrity check, not an authentication signature; pin the approved rubric
 outside any untrusted grader input.
 
-This source reference is not included in default generator output. An integrator
-can wire it to an explicit add-on flag after verifying the generated project.
+Enable with `--set include_practical_calibration=yes` at generation time.
+From the generated root, the equivalent module directory is `tools/practical_calibration`.
 For a private pilot, keep approved tasks, educator labels, and submission data
 outside this public template. Use a separate privacy-reviewed adapter and
 validate real population performance and independent rater procedures before
