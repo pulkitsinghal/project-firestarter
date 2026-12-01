@@ -1,0 +1,14 @@
+{
+  "schema": "practical-shadow-batch-1",
+  "rubric_digest": "sha256:bad41a4f41fdb65e0f667513f444604d618e731ef6d3ed21860412794cb9d3b8",
+  "graders": {
+    "synthetic-grader-a": {
+      "synthetic-partial-sort": {"synthetic-correct-order": 1, "synthetic-repeatable-check": 1},
+      "synthetic-stable-sort": {"synthetic-correct-order": 2, "synthetic-repeatable-check": 2}
+    },
+    "synthetic-grader-b": {
+      "synthetic-partial-sort": {"synthetic-correct-order": 1, "synthetic-repeatable-check": 1},
+      "synthetic-stable-sort": {"synthetic-correct-order": 2, "synthetic-repeatable-check": 1}
+    }
+  }
+}
