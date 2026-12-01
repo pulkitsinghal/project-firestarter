@@ -128,6 +128,9 @@ jobs:
           print("✓ generated workflow YAML parses")
           PY
 
+      - name: Exercise opt-in modular pipeline on every stack
+        run: python3 -B -m unittest -v tests.test_modular_pipeline_contract
+
       - name: Verify the deployed-artifact contract
         run: python3 -B -m unittest -v tests.test_verify_live_contract
 

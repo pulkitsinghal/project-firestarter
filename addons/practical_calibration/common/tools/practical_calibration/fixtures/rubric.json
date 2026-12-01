@@ -1,0 +1,10 @@
+{
+  "schema": "practical-rubric-1",
+  "rubric_id": "synthetic-sort-demo",
+  "version": "1.0.0",
+  "criteria": ["synthetic-correct-order", "synthetic-repeatable-check"],
+  "anchors": {
+    "synthetic-partial-sort": {"synthetic-correct-order": 1, "synthetic-repeatable-check": 0},
+    "synthetic-stable-sort": {"synthetic-correct-order": 2, "synthetic-repeatable-check": 2}
+  }
+}

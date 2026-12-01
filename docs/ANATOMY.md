@@ -478,3 +478,5 @@ whitelist.
 - `template/scripts/claim-evidence.py` and `template/docs/CLAIM_EVIDENCE.md`:
   offline evidence classification, freshness, coverage, conflict, provenance,
   lifecycle, and appointment claim gate; complements existing work receipts.
+
+- [Modular pipeline](MODULAR-PIPELINE.md): opt-in release receipts, vendor reconciliation, grading calibration, and usage events with synthetic fixtures.

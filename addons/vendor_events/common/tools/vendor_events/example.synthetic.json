@@ -1,0 +1,11 @@
+{
+  "deliveries": [
+    {"event":{"version":"synthetic-vendor-event/1","provider":"fixture-provider","subject":"fixture-a","event_id":"fixture-new","revision":2,"state":"active"},"attempts":["temporary","accepted"]},
+    {"event":{"version":"synthetic-vendor-event/1","provider":"fixture-provider","subject":"fixture-a","event_id":"fixture-old","revision":1,"state":"pending"},"attempts":["accepted"]},
+    {"event":{"version":"synthetic-vendor-event/1","provider":"fixture-provider","subject":"fixture-a","event_id":"fixture-new","revision":2,"state":"active"},"attempts":["accepted"]}
+  ],
+  "expected": [
+    {"version":"synthetic-vendor-event/1","provider":"fixture-provider","subject":"fixture-a","event_id":"fixture-reference","revision":2,"state":"active"},
+    {"version":"synthetic-vendor-event/1","provider":"fixture-provider","subject":"fixture-b","event_id":"fixture-reference-2","revision":1,"state":"pending"}
+  ]
+}
