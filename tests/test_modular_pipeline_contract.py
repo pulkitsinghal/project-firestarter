@@ -46,6 +46,8 @@ class ModularPipelineContract(unittest.TestCase):
                             module = generated / "tools" / lane
                             self.assertEqual(module.is_dir(), enabled)
                             if enabled:
+                                guide = generated / "docs/USAGE_EVENTS.md" if lane == "usage_events" else module / "README.md"
+                                self.assertTrue(guide.is_file(), guide)
                                 if lane == "usage_events":
                                     self.run_local(["-m", "unittest", "tools.usage_events.test_contract"], generated)
                                     continue
