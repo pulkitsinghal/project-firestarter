@@ -24,6 +24,7 @@ addons/                   OPTIONAL modules, overlaid only when opted in
   orchestrator_session/common/  Bill + schema-1.4 capacity/lifecycle/federation control plane + repo-local PM-proxy plugin (include_orchestrator_session=yes)
   service_supervisor/common/    synthetic allowlisted lifecycle catalog/planner (include_service_supervisor=yes)
   bounded_runner/common/        bounded one-shot process runner (include_bounded_runner=yes)
+  versioned_media/common/        bounded versioned media player (include_versioned_media=yes)
   browser_automation_policy/common/  semantic-first source policy and synthetic adapters (include_browser_automation_policy=yes)
   trusted_workstation/common/  read-only trusted-workstation doctor + policy/ledger contracts (include_trusted_workstation=yes)
 prototypes/               OPT-IN reference implementations, not generator output

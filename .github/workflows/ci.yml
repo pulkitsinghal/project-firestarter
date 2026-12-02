@@ -36,6 +36,12 @@ jobs:
             ex="${values##*/}"
             ex="${ex%.answers.json}"
             python3 bin/generate.py --values "$values" --output "$OUT/$ex"
+            test ! -e "$OUT/$ex/assets/versioned-media.mjs"
+            MEDIA_OUT="$(mktemp -d)"
+            python3 bin/generate.py --values "$values" --set include_versioned_media=yes --output "$MEDIA_OUT/project"
+            cmp addons/versioned_media/common/assets/versioned-media.mjs "$MEDIA_OUT/project/assets/versioned-media.mjs"
+            cmp addons/versioned_media/common/docs/VERSIONED_MEDIA.md "$MEDIA_OUT/project/docs/VERSIONED_MEDIA.md"
+            rm -r "$MEDIA_OUT"
           done
 
           # Security-response pointers must never stamp as broken links. Keep
@@ -130,6 +136,10 @@ jobs:
 
       - name: Exercise opt-in modular pipeline on every stack
         run: python3 -B -m unittest -v tests.test_modular_pipeline_contract
+
+      - name: Verify the versioned media contract
+        run: docker run --rm --network none -v "$PWD/addons/versioned_media:/src:ro" node:22-slim node --test /src/demo/manifest.test.mjs
+
 
       - name: Verify the deployed-artifact contract
         run: python3 -B -m unittest -v tests.test_verify_live_contract
