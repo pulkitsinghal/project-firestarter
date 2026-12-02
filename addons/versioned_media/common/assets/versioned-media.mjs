@@ -28,7 +28,7 @@ export function planPresentation(m) {
   };
   const tracks = Object.fromEntries(['video','audio'].map(name=>{
     const t=m.tracks[name];
-    if (!sameKeys(t,['mime','init']) || (name==='audio' ? t.mime!=='audio/mp4; codecs="mp4a.40.2"' : !MIME.test(t.mime))) {
+    if (!sameKeys(t,['mime','init']) || typeof t.mime!=='string' || (name==='audio' ? t.mime!=='audio/mp4; codecs="mp4a.40.2"' : !MIME.test(t.mime))) {
       fail('Unsupported track profile');
     }
     return [name,Object.freeze({mime:t.mime,init:asset(t.init,'.mp4')})];

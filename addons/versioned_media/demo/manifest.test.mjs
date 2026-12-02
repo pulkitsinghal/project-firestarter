@@ -17,7 +17,8 @@ test('noncanonical digests, invalid IDs, and traversal are rejected',()=>{
    a=>{a.beats[0].audio.sha256='../other-origin';},
    a=>{a.beats[0].id=1;},
    a=>{a.id=null;},
-   a=>{a.tracks.video.mime='video/mp4; unexpected=1';}
+   a=>{a.tracks.video.mime='video/mp4; unexpected=1';},
+   a=>{a.tracks.video.mime=[a.tracks.video.mime];}
  ]) assert.throws(()=>planPresentation(changed(mutation)));
 });
 test('duplicates, overlap, fragment misalignment, and byte conflicts fail closed',()=>{

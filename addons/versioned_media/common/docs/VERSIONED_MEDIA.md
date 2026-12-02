@@ -19,6 +19,10 @@ automatically mounted or added to a deployment.
    and seek to the matching word's start. Render transcript text as text.
 4. Keep an independent, versioned ordinary MP4 playback path. If codec,
    integrity, timeout or continuity verification fails, offer that fallback.
+   The MSE path uses a blob URL. If your Content Security Policy allows it,
+   explicitly include `blob:` in `media-src` (for example
+   `media-src 'self' blob:`), not in `script-src`. If the policy or browser
+   disallows blob playback, keep the ordinary MP4 path available.
    Close a session before changing the player. Do not replace an active
    presentation at runtime; selecting a released manifest starts a new session.
 
