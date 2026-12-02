@@ -1,7 +1,7 @@
 import {readFileSync} from 'node:fs';
 import assert from 'node:assert/strict';
 import {test} from 'node:test';
-import {planPresentation, activeWord} from '../common/assets/versioned-media.mjs';
+import {planPresentation, activeWord, prepareVersionedMedia} from '../common/assets/versioned-media.mjs';
 const m=process.argv[2]?JSON.parse(readFileSync(process.argv[2],'utf8')):fixture();
 const changed=fn=>{const d=structuredClone(m);fn(d);return d;};
 test('integer sample times rebase caption seeks exactly and leave gaps inactive',()=>{
@@ -39,3 +39,27 @@ function fixture(){
   video:{mime:'video/mp4; codecs="avc1.42c01e"',init:asset('2')}},
   beats:[beat('revised','3','4'),beat('shared','5','6')]};
 }
+
+test('integrity and missing responses abort and release the player before append',async t=>{
+ class FakeSource extends EventTarget{
+  static isTypeSupported(){return true;}
+  constructor(){super();queueMicrotask(()=>this.dispatchEvent(new Event('sourceopen')));}
+  addSourceBuffer(){return {appendBuffer(){assert.fail('unverified bytes appended');}};}
+ }
+ const values={location:{href:'https://example.test/page',origin:'https://example.test'},MediaSource:FakeSource};
+ for(const [key,value] of Object.entries(values))Object.defineProperty(globalThis,key,{value,configurable:true});
+ t.after(()=>{for(const key of Object.keys(values))delete globalThis[key];});
+ t.mock.method(URL,'createObjectURL',()=> 'blob:synthetic');
+ const revoke=t.mock.method(URL,'revokeObjectURL',()=>{});
+ const video={src:'',getAttribute(){return this.src;},removeAttribute(){this.src='';},load(){}};
+ let status=200;
+ const fetchMock=t.mock.method(globalThis,'fetch',async()=>new Response(Uint8Array.of(4,5,6),{status}));
+ const manifest=fixture();
+ await assert.rejects(prepareVersionedMedia(video,manifest,'https://elsewhere.test/assets/'),/same-origin/);
+ assert.equal(fetchMock.mock.callCount(),0);
+ await assert.rejects(prepareVersionedMedia(video,manifest,'./assets/'),/digest mismatch/);
+ status=404;
+ await assert.rejects(prepareVersionedMedia(video,manifest,'./assets/'),/unavailable/);
+ assert.equal(video.src,'');
+ assert.equal(revoke.mock.callCount(),2);
+});
