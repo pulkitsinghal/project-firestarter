@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Versioned media beat proof</title>
+<style>
+body{font:1rem system-ui;max-width:42rem;margin:1.5rem auto;padding:0 .75rem;color:#f7faff;background:#183045}
+button{font:inherit;min-height:44px;margin:.2rem} video{display:block;width:100%;aspect-ratio:16/9;background:#000}
+#caption{min-height:3rem} [aria-current=true]{background:#9bddea} pre{white-space:pre-wrap}
+</style>
+<h1>Versioned media beats</h1>
+<p>Two synthetic versions replace one opening and reuse the same second beat.</p>
+<div><button id="older" type="button">Open v1</button><button id="latest" type="button">Open v2</button></div>
+<video controls playsinline></video>
+<p>Standard video fallback: <a href="./v1.mp4">v1 MP4</a> · <a href="./v2.mp4">v2 MP4</a></p>
+<div id="caption" aria-label="Timed transcript"></div>
+<p role="status"></p>
+<pre id="proof" hidden></pre>
+<script type="module" src="./demo.mjs"></script>
+</html>

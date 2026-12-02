@@ -28,6 +28,7 @@
   "include_convergent_deploy": ["no", "yes"],
   "include_cross_host_agent": ["no", "yes"],
   "include_version_changelog": ["no", "yes"],
+  "include_versioned_media": ["no", "yes"],
   "include_trusted_workstation": ["no", "yes"],
   "include_agent_eval_harness": ["no", "yes"],
   "include_release_receipt": ["no", "yes"],

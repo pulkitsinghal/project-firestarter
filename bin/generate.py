@@ -69,6 +69,7 @@ BASE_ADDONS = (
     "convergent_deploy",
     "cross_host_agent",
     "version_changelog",
+    "versioned_media",
     "trusted_workstation",
     "agent_eval_harness",
     "release_receipt",
