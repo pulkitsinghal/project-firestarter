@@ -2,7 +2,7 @@ import {readFileSync} from 'node:fs';
 import assert from 'node:assert/strict';
 import {test} from 'node:test';
 import {planPresentation, activeWord, prepareVersionedMedia} from '../common/assets/versioned-media.mjs';
-const m=process.argv[2]?JSON.parse(readFileSync(process.argv[2],'utf8')):fixture();
+const m=process.env.VERSIONED_MEDIA_TEST_MANIFEST?JSON.parse(readFileSync(process.env.VERSIONED_MEDIA_TEST_MANIFEST,'utf8')):fixture();
 const changed=fn=>{const d=structuredClone(m);fn(d);return d;};
 test('integer sample times rebase caption seeks exactly and leave gaps inactive',()=>{
  const p=planPresentation(m);

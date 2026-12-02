@@ -14,7 +14,8 @@ docker run --rm --network none \
 cp addons/versioned_media/demo/{index.html,demo.mjs} "$out/"
 cp addons/versioned_media/common/assets/versioned-media.mjs "$out/"
 docker run --rm --network none -v "$PWD/addons/versioned_media:/src:ro" \
-  -v "$out:/fixtures:ro" node:22-slim node --test /src/demo/manifest.test.mjs /fixtures/v2.json
+  -e VERSIONED_MEDIA_TEST_MANIFEST=/fixtures/v2.json -v "$out:/fixtures:ro" \
+  node:22-slim node --test /src/demo/manifest.test.mjs
 docker run --rm -p 127.0.0.1:4530:8080 -v "$out:/site:ro" \
   python:3.12-slim python -m http.server 8080 --directory /site
 ```
