@@ -24,7 +24,8 @@ Enable it at stamp time:
 | `scripts/sync-kokoro-warm.sh` | Re-pull the component from firestarter (`--check` fails on drift) so you stay on the shared standard instead of forking it. |
 | `.github/workflows/narration-audio.yml` | Runs the guard on every PR (host runner + ffmpeg). Non-blocking by default — see *Make it a gate* below. |
 | `.github/workflows/narration-audio-sync.yml` | Weekly drift check: opens one tracking issue if this copy no longer matches firestarter. |
-| `docs/NARRATION_VOICE_STANDARD.md` | The prose standard (delivery, voice, exceptions). |
+| `docs/NARRATION_CAPTION_STYLE_GUIDE.md` | **The canonical narration, caption and transcript style guide**: voice and audio master, script writing, outside-by-default captions with word-level karaoke, searchable two-way transcript, shared presentation manifest, release acceptance. Every editorial and presentation rule lives here. |
+| `docs/NARRATION_VOICE_STANDARD.md` | Component guidance: rendering the Warm Heart voice and how the master and guard enforce the audio numbers. Defers to the style guide. |
 
 ## Setup
 

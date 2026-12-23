@@ -140,6 +140,9 @@ jobs:
       - name: Verify the documentation-integrity contract
         run: python3 -B -m unittest -v tests.test_doc_integrity_contract
 
+      - name: Verify the canonical narration style guide contract
+        run: python3 -B -m unittest -v tests.test_narration_style_guide_contract
+
       - name: Verify the auth add-on request-authenticity contract
         run: python3 -B -m unittest -v tests.test_auth_csrf_contract
 

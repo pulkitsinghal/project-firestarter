@@ -6,6 +6,15 @@ All notable changes to the firestarter template. See
 ## [Unreleased]
 
 ### Added
+- `kokoro_warm`: canonical `docs/NARRATION_CAPTION_STYLE_GUIDE.md` (v1.0.0), the
+  one narration, caption and transcript standard adopting projects link to.
+  Covers the Warm Heart voice and audio master, script writing, captions outside
+  the media by default with word-level karaoke and an optional viewer-selected
+  overlay, a searchable two-way transcript, cue-driven visuals, the shared
+  presentation manifest and release acceptance. `NARRATION_VOICE_STANDARD.md`
+  becomes component guidance that defers to it. A contract test and CI step keep
+  the guide in agreement with `narration-audio.spec.json`, free of tokens and
+  private links, and stamping cleanly.
 - `work_registry` add-on (opt-in, default `no`): a shared, advisory noticeboard
   so concurrent agents or sessions on one machine can see what each other is
   touching. One stdlib-only JSON file, no daemon. `claim` / `check` / `heartbeat`

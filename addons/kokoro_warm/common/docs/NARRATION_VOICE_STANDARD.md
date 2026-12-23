@@ -1,35 +1,35 @@
-# Product narration voice standard
+# Narration voice component (Warm Heart rendering and audio guard)
 
-This is the default for narrated demos, onboarding videos, release walkthroughs,
-and developer training across {{ project_name }}.
+This is component-level guidance for the `kokoro_warm` add-on: how to render
+the Warm Heart voice and how the master and guard enforce the audio contract.
 
-## Default voice
+The editorial and presentation standard (voice choice, delivery, script
+writing, captions, transcript, shared manifest and release acceptance) lives in
+one place:
+[`NARRATION_CAPTION_STYLE_GUIDE.md`](NARRATION_CAPTION_STYLE_GUIDE.md). Follow
+it for every narrated demo, onboarding video, release walkthrough and training
+clip in {{ project_name }}. This file adds no editorial rules of its own; if
+the two ever seem to disagree, the style guide wins.
 
-- **Brand name:** Warm Heart
-- **Engine:** Kokoro 82M
-- **Voice identifier:** `af_heart`
-- **Reference model:** `mlx-community/Kokoro-82M-bf16`
-- **Default synthesis speed:** `1.0`
-- **Permitted finishing adjustment:** `atempo=1.05` to `1.12` when needed to
-  fit an existing edit. Rewrite the script instead of exceeding that range.
-- **Delivery:** warm, calm, conversational, credible, and helpful; never
-  promotional or hurried.
-- **Master format:** mono 48 kHz, normalized to `-16 LUFS`, with a true-peak
-  ceiling of `-1.5 dBTP`.
+## Where the values live
 
-The exact numbers above are also machine-readable in
-[`scripts/narration-audio.spec.json`](../scripts/narration-audio.spec.json) — the
-single source both the masterer and the guard read.
+The voice identity (Warm Heart, Kokoro 82M `af_heart`, reference model, speed,
+permitted `atempo` range) and the delivery numbers (mono, 48 kHz, integrated
+loudness, true-peak ceiling) are machine-readable in
+[`scripts/narration-audio.spec.json`](../scripts/narration-audio.spec.json).
+The renderer, the master and the guard all read that one file. The style guide
+states the same values for humans, and the Firestarter repository tests that
+the two agree.
 
 ## Rule for humans and agents
 
-Use Warm Heart automatically unless a product owner explicitly approves a
-different voice. A change for one video is an exception, not a new default.
-Record the exception and reason beside the media source.
+Use Warm Heart automatically. Voice exceptions follow the style guide: owner
+approval, recorded beside the media source, for that piece of media only.
 
-Keep narration text in a tracked UTF-8 text file and subtitles in a tracked SRT
-or VTT file. Generate speech outside Descript, then import the finished WAV into
-Descript when its editing workflow is useful. This keeps voice generation local
+Keep narration text in a tracked UTF-8 text file and captions in tracked VTT
+(and SRT if needed), generated from the same timing data as the transcript.
+Generate speech outside Descript, then import the finished WAV into Descript
+when its editing workflow is useful. This keeps voice generation local
 and reproducible while preserving inexpensive visual editing.
 
 ## Reproduction
